@@ -733,7 +733,7 @@ h1{margin:0;letter-spacing:-.022em}
 <div class="page" id="page-life" hidden>
   <div class="wrap" style="padding-top:56px">
     <h1 class="page-h1">Away from the desk</h1>
-    <div class="life-lede">Concert halls, science fiction, laps in the pool, and a camera roll from Hangzhou and Shaoxing.</div>
+    <div class="life-lede">Concert halls, science fiction on the page and on screen, laps in the pool, and a camera roll from Hangzhou and Shaoxing.</div>
 
     <div class="life-cols">
       <div class="life-main">
@@ -742,8 +742,12 @@ h1{margin:0;letter-spacing:-.022em}
         <div id="music"></div>
 
         <div class="mini-h spaced">Reading</div>
-        <div class="mini-p">Science fiction and Japanese detective novels. A handful from recent shelves, not the whole shelf:</div>
+        <div class="mini-p">Science fiction, mostly about memory, consciousness, and what is actually real:</div>
         <div id="books"></div>
+
+        <div class="mini-h spaced">Watching</div>
+        <div class="mini-p">Part of why I ended up interested in how the brain encodes and decodes the world, and in simulation experienced from the inside rather than through a headset:</div>
+        <div id="movies"></div>
 
         <div class="mini-h spaced-b">Swimming</div>
         <div class="mini-p nom">Self-taught, frog style and freestyle. It turns out to be the same loop as research: watch, try, fail quietly, adjust, repeat until it stops being hard.</div>
@@ -931,11 +935,18 @@ var MUSIC = [
 
 var BOOKS = [
   { title: "Recursion", author: "Blake Crouch" },
-  { title: "Roadside Picnic", author: "Arkady Strugatsky" },
   { title: "Blindsight", author: "Peter Watts" },
-  { title: "11/22/63", author: "Stephen King" },
-  { title: "The Kosuke Kindaichi series", author: "Seishi Yokomizo" },
-  { title: "Byākuyakō", author: "Keigo Higashino" }
+  { title: "Klein Bottle", author: "Futari Okajima" },
+  { title: "11/22/63", author: "Stephen King" }
+];
+
+var MOVIES = [
+  { title: "Arrival", who: "Denis Villeneuve" },
+  { title: "Memento", who: "Christopher Nolan" },
+  { title: "Dark City", who: "Alex Proyas" },
+  { title: "The Thirteenth Floor", who: "Josef Rusnak" },
+  { title: "The Truman Show", who: "Peter Weir" },
+  { title: "Blade Runner 2049", who: "Denis Villeneuve" }
 ];
 
 /* Every photo exists at two sizes under the same filename:
@@ -1111,6 +1122,10 @@ function renderLife(){
   el("books").innerHTML = BOOKS.map(function(b){
     return '<div class="listing"><div class="listing-t">' + esc(b.title) + '</div>' +
            '<div class="listing-w">' + esc(b.author) + '</div></div>';
+  }).join("");
+  el("movies").innerHTML = MOVIES.map(function(m){
+    return '<div class="listing"><div class="listing-t">' + esc(m.title) + '</div>' +
+           '<div class="listing-w">' + esc(m.who) + '</div></div>';
   }).join("");
 }
 
