@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Chen Zhang</title>
+<meta name="description" content="Chen Zhang is a postdoctoral research fellow at the Computational Brain Imaging Group, National University of Singapore, building deep learning models that predict Alzheimer's disease progression across cohorts.">
+<meta name="author" content="Chen Zhang">
+
+<!-- ===== Live URL =====
+     These four values must be ABSOLUTE urls, and they are the only place the
+     site hard-codes its own address. If you move to a custom domain later,
+     change them here and in the JSON-LD block below. Nothing else needs it. -->
+<link rel="canonical" href="https://gakkichen.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Chen Zhang">
+<meta property="og:description" content="Postdoctoral researcher, National University of Singapore. Longitudinal dementia progression modelling, cross-cohort generalisation, test-time adaptation.">
+<meta property="og:url" content="https://gakkichen.github.io/">
+<meta property="og:image" content="https://gakkichen.github.io/assets/portrait.jpg">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- Inline SVG favicon: a serif C on the site's paper background. No extra file needed. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23faf7f2'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' fill='%237a1f1f' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+
+<!-- ===== Structured data =====
+     Invisible to readers. It tells search engines that this page, the ORCID
+     record, the Scholar profile, the LinkedIn account and the GitHub account
+     all describe ONE person, which is what separates you from every other
+     Chen Zhang. The ORCID iD is the anchor: it is globally unique and it is
+     the identifier the academic world already agrees on. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Chen Zhang",
+  "givenName": "Chen",
+  "familyName": "Zhang",
+  "url": "https://gakkichen.github.io/",
+  "image": "https://gakkichen.github.io/assets/portrait.jpg",
+  "email": "chenzhangsutd@gmail.com",
+  "jobTitle": "Postdoctoral Research Fellow",
+  "description": "Postdoctoral research fellow building deep learning models that predict Alzheimer's disease progression, with a focus on cross-cohort generalisation and robustness to missing clinical data.",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ORCID",
+    "value": "https://orcid.org/0000-0002-1579-0047"
+  },
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Computational Brain Imaging Group, National University of Singapore",
+    "url": "https://sites.google.com/view/yeolab/home"
+  },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "National University of Singapore" },
+    { "@type": "CollegeOrUniversity", "name": "Singapore University of Technology and Design" }
+  ],
+  "knowsAbout": [
+    "Alzheimer's disease progression modelling",
+    "Longitudinal multimodal clinical data",
+    "Cross-cohort generalisation",
+    "Test-time adaptation",
+    "Missing data",
+    "Neuroimaging",
+    "Machine learning"
+  ],
+  "sameAs": [
+    "https://orcid.org/0000-0002-1579-0047",
+    "https://scholar.google.com/citations?user=RkFuWX4AAAAJ",
+    "https://www.linkedin.com/in/chenzhang112358/",
+    "https://github.com/GakkiChen"
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root{
+  --bg:#faf7f2;      --ink:#2a2320;     --body:#3a322c;
+  --muted:#6f645c;   --faint:#8a7f76;   --pale:#a6988b;
+  --rule:#e8e1da;    --hair:#efe9e2;    --line:#e2d6c8;
+  --accent:#7a1f1f;  --accent-d:#5a1414;
+  --card:#f3ece4;    --slot:#f4efe8;    --slot-b:#d8ccbe;
+  --link-b:#dcc3c3;  --title-b:#ded2c4; --dark:#ece3d8;
+  --serif:'Libre Caslon Text',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+
+  /* Running-text scale. These three drive nearly all body copy on the site,
+     so nudge them here rather than hunting through individual rules. */
+  --fs-lede: 17px;    /* About intro, Life intro */
+  --fs-body: 16.5px;  /* publication summaries, CV entries */
+  --fs-news: 15.5px;  /* the news list sits better a touch smaller */
+  --fs-meta: 14.5px;  /* author lists, captions, secondary lines */
+
+  /* A publication entry is a left gutter (year + first-author) beside a text
+     column. --measure is the text column: title, authors, venue and summary
+     all wrap to it, so they share one right edge. It stays fixed because line
+     length is what makes text readable, not available screen width; the extra
+     width on a wide monitor goes to the gutter instead of into longer lines.
+     --gutter matches .rlabel on the home page, so both pages share a rhythm. */
+  --measure: 660px;
+  --gutter: 170px;
+  --pub-gap: 40px;
+
+  /* Home page columns, tuned separately.
+     --measure-about is the About paragraph: ~65 characters a line.
+     --measure-news caps the whole News block, its 112px date column included,
+     which leaves the news text itself around 568px. */
+  --measure-about: 580px;
+  --measure-news: 700px;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%}
+::selection{background:#f0dede}
+
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--link-b)}
+a:hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;
+}
+
+.wrap{max-width:1020px;margin:0 auto;padding:0 28px}
+[hidden]{display:none !important}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--bg);border:1px solid var(--line);
+  padding:10px 16px;font:500 14px/1 var(--sans);
+}
+.skip:focus{left:12px;top:12px}
+
+/* ============================================================
+   Header / nav
+   ============================================================ */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(250,247,242,.94);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.topbar-in{
+  max-width:1020px;margin:0 auto;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:18px;min-height:62px;flex-wrap:wrap;
+}
+.brand{
+  font:400 20px/1 var(--serif);letter-spacing:-.01em;
+  color:var(--ink);border:0;padding:12px 0;cursor:pointer;
+  background:none;
+}
+.brand:hover{color:var(--ink)}
+.navset{display:flex;gap:4px;flex-wrap:wrap;padding-bottom:2px}
+.navlink{
+  font:500 13.5px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;
+  padding:10px 12px;color:var(--muted);border:0;cursor:pointer;background:none;
+  display:block;
+}
+.navlink:hover{color:var(--accent);border:0}
+.navbar-underline{height:2px;margin:8px -12px -12px;background:transparent}
+.navlink[aria-current="page"]{color:var(--ink)}
+.navlink[aria-current="page"] .navbar-underline{background:var(--accent)}
+
+/* ============================================================
+   Section rows (label on the left, content on the right)
+   ============================================================ */
+.row{display:flex;flex-wrap:wrap;gap:18px 40px}
+.row-t{border-top:1px solid var(--rule)}
+.rlabel{
+  flex:0 1 180px;
+  font:600 11px/1.4 var(--sans);text-transform:uppercase;
+  letter-spacing:.15em;color:var(--accent);padding-top:5px;
+}
+.rlabel.tight{letter-spacing:.13em;padding-top:4px}
+.rbody{flex:999 1 340px;min-width:0}
+
+h1{margin:0;letter-spacing:-.022em}
+.page-h1{
+  font:400 44px/1.1 var(--serif);
+  font-size:clamp(30px,5.4vw,44px);margin:0 0 18px;
+}
+
+/* ============================================================
+   Home: hero
+   ============================================================ */
+.hero{display:flex;flex-wrap:wrap;gap:34px 52px;align-items:center;padding-top:60px}
+.hero-portrait{flex:0 1 200px;max-width:210px}
+.portrait{
+  width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 20%;
+  border-radius:50%;display:block;border:1px solid var(--rule);
+  background:var(--card);
+}
+.hero-text{flex:999 1 340px;min-width:0}
+.eyebrow{
+  font:600 11px/1.5 var(--sans);text-transform:uppercase;
+  letter-spacing:.15em;color:var(--accent);margin-bottom:14px;
+}
+.hero-name{font:400 52px/1.05 var(--serif);font-size:clamp(34px,6vw,52px);margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font:500 13.5px/1 var(--sans);color:#5c534c;
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+}
+.badge{
+  margin-top:22px;display:inline-flex;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:2px;padding:9px 14px;
+}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.badge-txt{font:500 15px/1.45 var(--sans);color:var(--body)}
+
+/* ============================================================
+   Prose
+   ============================================================ */
+.prose{
+  font:400 var(--fs-lede)/1.62 var(--sans);color:var(--body);
+  max-width:var(--measure-about);text-wrap:pretty;
+}
+.prose p{margin:0 0 15px}
+.prose p:last-child{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:0 20px;font:500 15.5px/2 var(--sans);margin-top:22px}
+
+/* ============================================================
+   News
+   ============================================================ */
+#news{max-width:var(--measure-news)}
+.news-item{
+  display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;
+  padding:11px 0;border-bottom:1px solid var(--hair);
+}
+.news-date{font:400 13.5px/1.6 var(--sans);color:var(--faint);font-variant-numeric:tabular-nums}
+.news-text{font:400 var(--fs-news)/1.6 var(--sans);color:var(--body);text-wrap:pretty}
+
+/* ============================================================
+   Publications
+   ============================================================ */
+.pub-sel{
+  display:flex;flex-wrap:wrap;gap:16px 24px;
+  padding:0 0 20px;margin-bottom:20px;
+  border-bottom:1px solid var(--hair);align-items:start;
+  max-width:var(--measure);
+}
+.pub-full{
+  display:flex;flex-wrap:wrap;gap:22px var(--pub-gap);padding:26px 0;
+  border-top:1px solid var(--rule);align-items:start;
+  max-width:calc(var(--gutter) + var(--pub-gap) + var(--measure));
+}
+/* Year and first-author sit in the gutter, the way section labels do on the
+   home page, instead of leaving that column empty. */
+.pub-meta{
+  flex:0 1 var(--gutter);
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  font:400 13.5px/1 var(--sans);color:var(--faint);
+  font-variant-numeric:tabular-nums;padding-top:5px;
+}
+.pub-fig-sel{flex:0 1 260px}
+.pub-fig-full{flex:0 1 330px}
+.pub-body-sel{flex:999 1 280px;min-width:0}
+.pub-body-full{flex:999 1 320px;min-width:0;max-width:var(--measure)}
+/* Graphical abstracts keep their own aspect ratio. They carry text and
+   diagrams, so cropping them to a fixed box would cut the content. */
+.fig{
+  display:block;width:100%;padding:0;position:relative;overflow:hidden;
+  border:1px solid var(--rule);border-radius:2px;background:var(--slot);
+  cursor:zoom-in;font:inherit;color:inherit;
+}
+.fig img{width:100%;height:auto;display:block}
+.fig:hover{border-color:var(--slot-b)}
+.fig::after{
+  content:"Click to enlarge";
+  position:absolute;left:0;right:0;bottom:0;
+  font:500 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:#f6f1ea;background:rgba(42,35,32,.74);padding:7px 6px;text-align:center;
+  opacity:0;transition:opacity .18s;
+}
+.fig:hover::after,.fig:focus-visible::after{opacity:1}
+.pub-year{
+  font:400 13.5px/1 var(--sans);color:var(--faint);
+  margin-bottom:11px;font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+}
+.pub-year-under{
+  font:400 13.5px/1 var(--sans);color:var(--faint);
+  margin-top:10px;font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+}
+/* Worth saying out loud rather than hiding in grey small print. */
+.first-tag{
+  font:600 10.5px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;
+  color:var(--accent);background:var(--card);
+  border:1px solid var(--line);border-radius:2px;padding:5px 8px;
+  white-space:nowrap;
+}
+.pub-title{
+  font:400 20px/1.34 var(--serif);color:var(--ink);
+  border-bottom:1px solid var(--title-b);display:inline-block;text-wrap:pretty;
+}
+.pub-title:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.pub-title-lg{font-size:22px;line-height:1.32}
+.pub-authors{font:400 var(--fs-meta)/1.55 var(--sans);color:var(--muted);margin-top:10px}
+.pub-authors strong{font-weight:700;color:var(--ink)}
+.pub-venue{font:500 14px/1.5 var(--sans);color:var(--accent);margin-top:8px}
+.pub-venue-lg{font-size:14.5px;line-height:1.55;margin-top:6px}
+.pub-sum{font:400 var(--fs-body)/1.62 var(--sans);color:var(--body);margin-top:10px;text-wrap:pretty}
+.pub-sum-lg{margin-top:12px}
+.more{
+  font:500 14.5px/1 var(--sans);color:var(--accent);cursor:pointer;
+  display:inline-block;border-bottom:1px solid var(--link-b);
+  padding-bottom:3px;background:none;border-left:0;border-right:0;border-top:0;
+}
+.more:hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+.sub-h{font:600 16.5px/1.35 var(--sans);color:var(--ink)}
+/* Action link under a project description. Same treatment as "All
+   publications ->" so a reader recognises it as something to click: accent
+   colour, arrow, underline. The repo URL stays hidden behind the label. */
+.repo-cta{
+  font:500 14px/1 var(--sans);color:var(--accent);
+  display:inline-block;margin-top:9px;
+  border-bottom:1px solid var(--link-b);padding-bottom:3px;
+}
+.repo-cta:hover{color:var(--accent-d);border-bottom-color:var(--accent-d)}
+.sub-p{font:400 var(--fs-body)/1.6 var(--sans);color:var(--body);margin-top:5px;max-width:62ch}
+/* Repo paths and DOIs are single unbreakable tokens; without this a long
+   one pushes the page wider than a phone screen. */
+.sub-p a,.pub-venue{overflow-wrap:anywhere}
+.sub-p,.pub-authors,.pub-title{overflow-wrap:break-word}
+
+/* ============================================================
+   Photo rail + lightbox
+   ============================================================ */
+.rail-wrap{margin-top:64px;position:relative}
+.rail{
+  display:flex;gap:2px;overflow-x:auto;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  background:var(--rule);
+  scrollbar-width:none;
+}
+.rail::-webkit-scrollbar{display:none}
+.rail-cell{
+  flex:0 0 auto;height:250px;overflow:hidden;scroll-snap-align:center;
+  cursor:zoom-in;background:var(--rule);border:0;padding:0;display:block;
+}
+.rail-img{
+  width:100%;height:100%;
+  background-position:50% 50%;background-repeat:no-repeat;background-size:cover;
+  transition:transform .6s cubic-bezier(.2,.7,.3,1);transform:scale(1.001);
+}
+.rail-cell:hover .rail-img{transform:scale(1.07)}
+.rounder{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(250,247,242,.9);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  font:400 16px/1 var(--sans);color:var(--ink);
+}
+.rounder:hover{background:#fff}
+.rounder.prev{left:14px}
+.rounder.next{right:14px}
+.rail-cap{
+  max-width:1020px;margin:0 auto;padding:12px 28px 0;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.rail-cap-l{font:400 13px/1.5 var(--sans);color:var(--faint)}
+.rail-cap-r{
+  font:500 13px/1.5 var(--sans);color:var(--accent);cursor:pointer;
+  background:none;border:0;padding:0;
+}
+.rail-cap-r:hover{color:var(--accent-d)}
+
+.lightbox{
+  position:fixed;inset:0;z-index:60;background:rgba(26,21,18,.94);
+  display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out;
+}
+.lb-inner{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  max-width:1400px;width:100%;cursor:zoom-out;
+}
+.lb-img{max-width:100%;max-height:74vh;object-fit:contain;display:block;cursor:zoom-out}
+.lb-bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;cursor:default}
+.lb-close{
+  position:absolute;top:18px;right:20px;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(236,227,216,.10);border:1px solid rgba(236,227,216,.32);
+  color:var(--dark);font:400 16px/1 var(--sans);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.lb-close:hover{background:rgba(236,227,216,.2);border-color:var(--dark)}
+.lb-btn{
+  cursor:pointer;padding:7px 13px;border:1px solid rgba(236,227,216,.4);
+  border-radius:2px;color:var(--dark);font:400 15px/1 var(--sans);background:none;
+}
+.lb-btn:hover{border-color:var(--dark)}
+.lb-cap{font:400 14.5px/1.5 var(--sans);color:var(--dark);text-align:center}
+
+/* ============================================================
+   CV
+   ============================================================ */
+.cv-row{display:flex;flex-wrap:wrap;gap:18px 40px;padding:26px 0;border-top:1px solid var(--rule)}
+.stack{display:grid;gap:22px}
+.stack.s20{gap:20px}
+.stack.s18{gap:18px}
+.stack.s16{gap:16px}
+.stack.s10{gap:10px}
+.job-h{font:600 17px/1.35 var(--sans);color:var(--ink)}
+.job-m{font:400 15.5px/1.5 var(--sans);color:var(--muted);margin-top:3px}
+.job-m .dim{color:var(--pale)}
+.job-n{font:400 15.5px/1.55 var(--sans);color:var(--muted);margin-top:4px}
+.job-p{font:400 var(--fs-body)/1.62 var(--sans);color:var(--body);margin-top:9px;max-width:62ch}
+.talk{
+  display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;
+  padding:9px 0;border-bottom:1px solid var(--hair);
+}
+.talk-when{font:400 14px/1.6 var(--sans);color:var(--faint)}
+.talk-venue{font:600 15.5px/1.45 var(--sans);color:var(--ink)}
+.talk-title{font:400 15.5px/1.55 var(--sans);color:var(--muted);margin-top:2px;text-wrap:pretty}
+.svc{font:400 var(--fs-body)/1.62 var(--sans);color:var(--body);max-width:62ch}
+.svc strong{font-weight:600}
+.awards{font:400 var(--fs-body)/1.6 var(--sans);color:var(--body)}
+.tech{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 24px;
+  font:400 var(--fs-body)/1.6 var(--sans);color:var(--body);
+}
+.tech-k{color:var(--faint);font-size:13.5px}
+
+/* ============================================================
+   Life
+   ============================================================ */
+.life-lede{
+  font:400 var(--fs-lede)/1.62 var(--sans);color:var(--body);
+  max-width:56ch;margin-bottom:40px;text-wrap:pretty;
+}
+.life-cols{display:flex;flex-wrap:wrap;gap:36px 44px;align-items:start}
+.life-main{flex:999 1 320px;min-width:0}
+.life-side{flex:1 1 280px;display:grid;gap:2px}
+.ph{
+  display:block;width:100%;padding:0;border:0;overflow:hidden;
+  background:var(--rule);cursor:zoom-in;
+}
+.ph img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s cubic-bezier(.2,.7,.3,1);transform:scale(1.001);
+}
+.ph:hover img{transform:scale(1.05)}
+.mini-h{
+  font:600 11px/1.4 var(--sans);text-transform:uppercase;
+  letter-spacing:.13em;color:var(--accent);margin-bottom:6px;
+}
+.mini-h.spaced{margin:38px 0 6px}
+.mini-h.spaced-b{margin:38px 0 14px}
+.mini-p{font:400 var(--fs-body)/1.65 var(--sans);color:var(--body);max-width:54ch;margin-bottom:14px;text-wrap:pretty}
+.mini-p.nom{margin-bottom:0}
+.listing{
+  display:flex;justify-content:space-between;gap:20px;
+  padding:10px 0;border-bottom:1px solid var(--hair);flex-wrap:wrap;
+}
+.listing-t{font:400 17px/1.4 var(--serif);color:var(--ink)}
+.listing-w{font:400 var(--fs-meta)/1.5 var(--sans);color:var(--faint)}
+.life-grid{
+  margin-top:52px;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px;
+}
+.life-grid .ph{height:300px}
+.life-cap{font:400 13px/1.5 var(--sans);color:var(--faint);margin-top:10px}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.foot{
+  max-width:1020px;margin:80px auto 0;padding:26px 28px 44px;
+  border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font:400 13.5px/1.6 var(--sans);color:var(--faint);
+}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+
+/* ============================================================
+   Narrow screens: stack the two-column rows instead of
+   squeezing text into a 112px gutter.
+   ============================================================ */
+@media (max-width:880px){
+  .pub-meta{
+    flex:0 0 100%;flex-direction:row;align-items:center;gap:11px;padding-top:0;
+  }
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .topbar-in{padding:0 20px}
+  .rail-cap{padding:12px 20px 0}
+  .foot{padding:26px 20px 44px}
+  .news-item,.talk{grid-template-columns:1fr;gap:5px;padding:14px 0}
+  .news-date,.talk-when{
+    font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;
+  }
+  .tech{grid-template-columns:1fr;gap:2px 0}
+  .tech-k{margin-top:14px}
+  .tech-k:first-child{margin-top:0}
+  .listing{gap:2px 20px}
+  .life-side .ph{height:220px !important}
+  .life-grid .ph{height:230px}
+  .rounder{width:34px;height:34px}
+}
+
+/* ============================================================
+   Motion / print
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rail{scroll-behavior:auto}
+  .rail-img{transition:none}
+  .rail-cell:hover .rail-img{transform:none}
+}
+@media print{
+  .topbar,.rail-wrap,.rail-cap,.rounder,.lightbox{display:none !important}
+  body{background:#fff}
+  .page{display:block !important}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/home">Chen Zhang</a>
+    <nav class="navset" id="nav" aria-label="Sections"></nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ==========================================================
+     HOME
+     ========================================================== -->
+<div class="page" id="page-home">
+  <div class="wrap">
+
+    <div class="hero">
+      <div class="hero-portrait">
+        <img class="portrait" id="portrait" src="assets/portrait.jpg" alt="Chen Zhang">
+      </div>
+      <div class="hero-text">
+        <div class="eyebrow">Postdoctoral researcher &middot; National University of Singapore</div>
+        <h1 class="hero-name">Chen Zhang</h1>
+        <div class="chips">
+          <div class="chip">Dementia progression modelling</div>
+          <div class="chip">Longitudinal, multimodal clinical data</div>
+          <div class="chip">Cross-cohort generalisation</div>
+          <div class="chip">Sporadic and systemic missingness</div>
+          <div class="chip">Test-time adaptation</div>
+        </div>
+        <div class="badge" id="open-badge">
+          <div class="badge-dot"></div>
+          <div class="badge-txt">Open to research, applied ML, and data science roles in industry and academic research positions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-t" style="padding:44px 0 0;margin-top:44px">
+      <div class="rlabel">About</div>
+      <div class="rbody prose">
+        <p>I'm a postdoctoral research fellow at the <a href="https://sites.google.com/view/yeolab/home" target="_blank" rel="noopener">Computational Brain Imaging Group</a>, National University of Singapore, where I finished my PhD in December 2025, advised by <a href="https://scholar.google.com/citations?user=BOUzsU8AAAAJ&amp;hl=en" target="_blank" rel="noopener">B.T. Thomas Yeo</a>. I build models that predict how Alzheimer's disease progresses in individual patients, using longitudinal clinical assessments and structural MRI.</p>
+        <p>Most published progression models are trained and tested inside a single cohort. Move one to another hospital, another scanner, another population, and accuracy can quietly drop. Real clinical data also arrives late, incomplete, and irregularly spaced. My work focuses on this gap: cross-cohort generalisation, robustness to systemic missingness, test-time adaptation, and benchmarking that can tell us when a model does not hold up.</p>
+        <p>Ultimately, I want these models to be useful to the people behind the data. Knowing how the disease may progress can give patients and families more time to prepare, make decisions, pursue interventions early, and focus on what matters most: making the most of the time they have together.</p>
+        <div class="links" id="home-links"></div>
+      </div>
+    </div>
+
+    <div class="row row-t" style="padding:40px 0 0;margin-top:40px">
+      <div class="rlabel" style="padding-top:4px">News</div>
+      <div class="rbody" id="news"></div>
+    </div>
+
+    <div class="row row-t" style="padding:40px 0 0;margin-top:40px">
+      <div class="rlabel">Selected<br>publications</div>
+      <div class="rbody">
+        <div id="selected-pubs"></div>
+        <a class="more" href="#/publications">All publications &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="rail-wrap">
+    <div class="rail" id="rail"></div>
+    <button class="rounder prev" id="rail-prev" type="button" aria-label="Scroll photos left">&larr;</button>
+    <button class="rounder next" id="rail-next" type="button" aria-label="Scroll photos right">&rarr;</button>
+  </div>
+  <div class="rail-cap">
+    <div class="rail-cap-l">Hangzhou and Shaoxing, December 2025 &mdash; scroll, or click a frame</div>
+    <a class="rail-cap-r" href="#/life" style="border:0">Away from the desk &rarr;</a>
+  </div>
+</div>
+
+<!-- ==========================================================
+     PUBLICATIONS
+     ========================================================== -->
+<div class="page" id="page-publications" hidden>
+  <div class="wrap" style="padding-top:56px">
+    <h1 class="page-h1">Publications</h1>
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:34px;max-width:calc(var(--gutter) + var(--pub-gap) + var(--measure))">
+      <div style="font:400 16px/1.6 var(--sans);color:var(--muted)">Peer-reviewed journal and conference work, newest first.</div>
+      <a id="scholar-link" href="#" target="_blank" rel="noopener" style="font:500 14.5px/1.6 var(--sans)">Google Scholar profile</a>
+    </div>
+
+    <div id="all-pubs"></div>
+
+    <div class="row row-t" style="padding:32px 0 0;margin-top:16px;max-width:calc(var(--gutter) + var(--pub-gap) + var(--measure))">
+      <div class="rlabel tight" style="padding-top:5px">Code &amp; data</div>
+      <div class="rbody stack s18">
+        <div>
+          <div class="sub-h">L2C-FNN</div>
+          <div class="sub-p">Pretrained models and training code for cross-cohort dementia progression prediction.</div>
+          <a class="repo-cta" href="https://github.com/ThomasYeoLab/Standalone_Zhang2025_L2CFNN" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+        <div>
+          <div class="sub-h">ProFuse-TTA</div>
+          <div class="sub-p">Hierarchical fusion and test-time adaptation under systemic missingness. Code release pending publication.</div>
+        </div>
+        <div>
+          <div class="sub-h">PrivAttNet</div>
+          <div class="sub-p">Visual attention model for image privacy-risk prediction; reference implementation for the ICPR paper.</div>
+          <a class="repo-cta" href="https://github.com/GakkiChen/PrivAttNet" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+        <div>
+          <div class="sub-h">OPNet-AA</div>
+          <div class="sub-p">Object permanence from agent actions and reasoning; reference implementation for the IROS paper.</div>
+          <a class="repo-cta" href="https://github.com/GakkiChen/OPNet-AA" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================
+     CV
+     ========================================================== -->
+<div class="page" id="page-cv" hidden>
+  <div class="wrap" style="padding-top:56px">
+    <h1 class="page-h1" style="margin:0 0 34px">Curriculum vitae</h1>
+
+    <div class="cv-row">
+      <div class="rlabel tight">Appointments</div>
+      <div class="rbody stack">
+        <div>
+          <div class="job-h">Postdoctoral Research Fellow</div>
+          <div class="job-m">National University of Singapore &mdash; Computational Brain Imaging Group &middot; Feb 2026 &ndash; present <span class="dim">(Research Assistant, Oct 2025 &ndash; Jan 2026)</span></div>
+          <div class="job-p">Lead development and evaluation of deep learning models for longitudinal dementia progression on large-scale multimodal clinical and neuroimaging datasets. Work directly with clinical researchers on data quality and interpretation, and mentor junior PhD students and research assistants.</div>
+        </div>
+        <div>
+          <div class="job-h">Research Engineer</div>
+          <div class="job-m">A*STAR &mdash; Human-Centric AI Lab &middot; Mar 2019 &ndash; Jul 2021</div>
+          <div class="job-p">Hierarchical cognitive models for robotic skill and action planning in human&ndash;robot collaboration; visual sensitivity and memorability prediction; efficient neural network pruning.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-row">
+      <div class="rlabel tight">Education</div>
+      <div class="rbody stack s20">
+        <div>
+          <div class="job-h">Ph.D., Electrical and Computer Engineering</div>
+          <div class="job-m">National University of Singapore &middot; Aug 2021 &ndash; Dec 2025</div>
+          <div class="job-n">Advisor: B.T. Thomas Yeo, Computational Brain Imaging Group &middot; GPA 4.64/5.00</div>
+        </div>
+        <div>
+          <div class="job-h">B.E., Engineering Systems and Design</div>
+          <div class="job-m">Singapore University of Technology and Design &middot; May 2015 &ndash; Aug 2018 &middot; GPA 4.67/5.00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-row">
+      <div class="rlabel tight">Talks</div>
+      <div class="rbody" id="talks"></div>
+    </div>
+
+    <div class="cv-row">
+      <div class="rlabel tight">Teaching &amp; service</div>
+      <div class="rbody stack s16 svc">
+        <div><strong>Teaching Assistant, EE3731C Signal Analytics</strong> &mdash; National University of Singapore, AY2022&ndash;23 and AY2023&ndash;24. Designed and marked quizzes and assignments; ran weekly office hours.</div>
+        <div><strong>Research mentoring</strong> &mdash; junior PhD students and research assistants at CBIG, on model development, experiments, visualisation and scientific writing.</div>
+        <div><strong>Ad-hoc reviewer</strong> &mdash; <em>npj Digital Medicine</em>, <em>Imaging Neuroscience</em>.</div>
+      </div>
+    </div>
+
+    <div class="cv-row">
+      <div class="rlabel tight">Awards</div>
+      <div class="rbody stack s10 awards">
+        <div>NUS Research Scholarship, National University of Singapore &middot; 2021&ndash;2025</div>
+        <div>Singapore MOE SM2 Scholarship &middot; 2015&ndash;2018</div>
+      </div>
+    </div>
+
+    <div class="cv-row">
+      <div class="rlabel tight">Technical</div>
+      <div class="rbody tech">
+        <div class="tech-k">Machine learning</div>
+        <div>Transformers, LSTM, MinimalRNN, CNNs; custom architecture design; multimodal and longitudinal modelling; test-time adaptation; XGBoost, AutoGluon, TabPFN</div>
+        <div class="tech-k">Statistics</div>
+        <div>GLM, MICE imputation, hypothesis testing, FDR correction, permutation testing, model comparison</div>
+        <div class="tech-k">Programming</div>
+        <div>Python (PyTorch, NumPy, Pandas, scikit-learn, matplotlib, seaborn), R, MATLAB</div>
+        <div class="tech-k">Computing</div>
+        <div>Git/GitHub collaboration, code review, open-source release; GPU cluster computing, PBS scheduling; conda/pip environments</div>
+        <div class="tech-k">Data &amp; domain</div>
+        <div>T1-weighted MRI preprocessing with FreeSurfer; multi-site harmonisation, quality control, feature engineering; distribution shift, systemic missingness, irregular longitudinal data</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================
+     LIFE
+     ========================================================== -->
+<div class="page" id="page-life" hidden>
+  <div class="wrap" style="padding-top:56px">
+    <h1 class="page-h1">Away from the desk</h1>
+    <div class="life-lede">Concert halls, science fiction, laps in the pool, and a camera roll from Hangzhou and Shaoxing.</div>
+
+    <div class="life-cols">
+      <div class="life-main">
+        <div class="mini-h">Listening</div>
+        <div class="mini-p">Classical, mostly. A few pieces I return to:</div>
+        <div id="music"></div>
+
+        <div class="mini-h spaced">Reading</div>
+        <div class="mini-p">Science fiction and Japanese detective novels. A handful from recent shelves, not the whole shelf:</div>
+        <div id="books"></div>
+
+        <div class="mini-h spaced-b">Swimming</div>
+        <div class="mini-p nom">Self-taught, frog style and freestyle. It turns out to be the same loop as research: watch, try, fail quietly, adjust, repeat until it stops being hard.</div>
+      </div>
+
+      <div class="life-side" id="life-side"></div>
+    </div>
+
+    <div class="life-grid" id="life-grid"></div>
+    <div class="life-cap">West Lake and &#22826;&#23376;&#28286;, Hangzhou &middot; Shaoxing &middot; December 2025</div>
+  </div>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div>Chen Zhang &middot; Singapore</div>
+  <div class="foot-links" id="foot-links"></div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close" id="lb-close" type="button" aria-label="Close">✕</button>
+  <div class="lb-inner" id="lb-inner">
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <div class="lb-bar" id="lb-bar">
+      <button class="lb-btn" id="lb-prev" type="button" aria-label="Previous photo">&larr;</button>
+      <div class="lb-cap" id="lb-cap"></div>
+      <button class="lb-btn" id="lb-next" type="button" aria-label="Next photo">&rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   CONTENT
+   Everything you will realistically want to edit lives in this block.
+   Add a publication, a talk, a news line, a book: edit the array, save, push.
+   ============================================================================ */
+
+var SCHOLAR = "https://scholar.google.com/citations?hl=en&user=RkFuWX4AAAAJ";
+
+var PROFILE = {
+  email:    "chenzhangsutd@gmail.com",
+  scholar:  SCHOLAR,
+  github:   "https://github.com/GakkiChen?tab=repositories",
+  linkedin: "https://www.linkedin.com/in/chenzhang112358/",
+  seek:     "https://au.seek.com/profiles/chen-zhang-1c8snpwtvy"
+};
+
+/* Toggles. Set to false to hide. */
+var SHOW_OPEN_TO_ROLES = true;
+var SHOW_SEEK          = true;
+var NEWS_COUNT         = 5;   /* how many news lines the home page shows */
+
+/* Publications.
+   `fig` is the graphical abstract. Leave it as "" and the figure column is
+   dropped entirely, so the card reads as a clean full-width entry rather than
+   an empty box. Drop a file into assets/ and set the path to show it. */
+var PUBS = [
+  {
+    key: "profuse", year: "2026", first: true, fig: "",
+    title: "Robust longitudinal dementia prediction under systemic missingness via hierarchical fusion and test-time adaptation",
+    pre: "", post: ", Li, H., Tian, F., Mansour L., S., Orban, C., Chen, C., Zhou, J. H., & Yeo, B. T. T.",
+    venue: "Preprint on medRxiv · under review",
+    url: "https://doi.org/10.64898/2026.07.02.26357089",
+    summary: "Dementia progression models can fail when a clinical cohort lacks biomarkers available in the training data, such as PET or CSF measurements. We developed ProFuse-TTA, a hierarchical Transformer with simulated missingness and test-time adaptation, and showed strong robustness across external cohorts and within-cohort experiments isolating systemic missingness."
+  },
+  {
+    key: "invalidtests", year: "2026", first: false, fig: "",
+    title: "Spurious model comparisons are widespread in biomedical artificial intelligence",
+    pre: "Zeng, T., Li, H., Zhang, S., … ", post: ", … Nichols, T. E., & Yeo, B. T. T.",
+    venue: "bioRxiv preprint · contributing authors listed alphabetically",
+    url: "https://www.biorxiv.org/content/10.64898/2026.05.17.724301",
+    summary: "When researchers test whether one AI model beats another, they split the data many ways and compare scores, but those splits share data, so the usual statistical tests treat as independent what is not. Across 184 high-impact biomedical studies we found 97% used an invalid test, and most headline claims resting on them lose significance once the overlap is accounted for. We propose SHARP, a redesigned procedure that controls false positives without giving up power."
+  },
+  {
+    key: "vascularage", year: "2026", first: false, fig: "",
+    title: "Vascular age estimation using a consumer wearable sleep tracker",
+    pre: "Yilmaz, G., Ghorbani, S., Ong, J. L., Golkashani, H. A., ", post: ", Yeo, B. T. T., & Chee, M. W. L.",
+    venue: "PLOS Digital Health, 5(3), e0001329",
+    url: "https://doi.org/10.1371/journal.pdig.0001329",
+    summary: "Arteries stiffen with age, and how old someone's blood vessels look is a useful indicator of cardiovascular risk, but measuring it properly needs clinical equipment that is too expensive to use at scale or repeatedly. We tested whether a consumer smart ring worn overnight could do the job instead, using the light-based pulse signal it already records, and found that a deep learning model estimated vascular age from the ring almost as accurately as from a clinical-grade fingertip sensor."
+  },
+  {
+    key: "spectral", year: "2026", first: false, fig: "",
+    title: "Spectral normative modeling of brain structure",
+    pre: "Mansour L., S., Di Biase, M. A., ", post: ", Tian, F., Zhang, S., Yan, H., Xue, A., Chong, J. S. X., Dehestani, N., Ng, E. K.-K., Ji, F., Qian, X., Zhang, Y., Loh, W. L., Tham, J. S. Y., Lew, V. H., Neo, S. H. F., Goh, F. J. W., Venketasubramanian, N., … Zalesky, A.",
+    venue: "medRxiv preprint",
+    url: "https://www.medrxiv.org/content/10.1101/2025.01.16.25320639",
+    summary: "Brain charts are like the growth charts used for children: they show what is typical at each age so an individual can be compared against it. Existing ones are coarse and locked to a single predefined map of the brain, so we built a method that represents the cortex as wave-like patterns instead, making normal ranges cheap to produce for a region of any size, and used it to map individual patterns of brain shrinkage in Alzheimer's disease."
+  },
+  {
+    key: "crossdataset", year: "2025", first: true, fig: "",
+    title: "Cross-dataset evaluation of dementia longitudinal progression prediction models",
+    pre: "", post: ", An, L., Wulan, N., Nguyen, K.-N., Orban, C., Chen, P., Chen, C., Zhou, J. H., Liu, K., & Yeo, B. T. T.",
+    venue: "Human Brain Mapping, 46(11), e70280",
+    url: "https://doi.org/10.1002/hbm.70280",
+    summary: "Dementia progression models can perform well on the data they were trained on but struggle when applied to unseen cohorts. We evaluated several leading approaches across three external datasets and found that L2C-FNN, which transforms longitudinal patient histories into a common set of features for a lightweight neural network, showed the strongest overall robustness and generalisability."
+  },
+  {
+    key: "braingap", year: "2025", first: false, fig: "",
+    title: "Mind the gap: does brain age improve Alzheimer's disease prediction?",
+    pre: "Tan, T. W. K., Nguyen, K.-N., ", post: ", Kong, R., Cheng, S. F., Ji, F., Chong, J. S. X., Chong, E. J. Y., Venketasubramanian, N., Orban, C., Chee, M. W. L., Chen, C., Zhou, J. H., & Yeo, B. T. T.",
+    venue: "Human Brain Mapping, 46(12), e70276",
+    url: "https://doi.org/10.1002/hbm.70276",
+    summary: "Brain age models are trained on tens of thousands of scans, and the gap between a person's predicted and actual age is widely used as a marker of brain health. We tested whether that large-scale pretraining actually helps predict Alzheimer's disease, and found it never beat a model trained directly on the disease itself, suggesting chronological age may be the wrong thing to learn first."
+  },
+  {
+    key: "deepresbat", year: "2025", first: false, fig: "",
+    title: "DeepResBat: deep residual batch harmonization accounting for covariate distribution differences",
+    pre: "An, L., ", post: ", Wulan, N., Zhang, S., Chen, P., Ji, F., Ng, K. K., Chen, C., Zhou, J. H., & Yeo, B. T. T.",
+    venue: "Medical Image Analysis, 99, 103354",
+    url: "https://doi.org/10.1016/j.media.2024.103354",
+    summary: "Brain scans from different scanners have to be harmonised before studies can be pooled, but the groups being compared also differ for real reasons, in age or disease severity, and a method that erases every difference erases those too. DeepResBat sets the biological effects aside, removes scanner differences from what remains, then adds the biology back, keeping real signal without inventing associations that were never there."
+  },
+  {
+    key: "metamatch", year: "2024", first: false, fig: "",
+    title: "Translating phenotypic prediction models from big to small anatomical MRI data using meta-matching",
+    pre: "Wulan, N., An, L., ", post: ", Kong, R., Chen, P., Bzdok, D., Eickhoff, S. B., Holmes, A. J., & Yeo, B. T. T.",
+    venue: "Imaging Neuroscience, 2, 1–21",
+    url: "https://doi.org/10.1162/imag_a_00251",
+    summary: "Predicting traits like memory or mood from brain scans works well with tens of thousands of participants, but most studies will only ever have a couple of hundred. Earlier work showed that models trained on a huge functional-MRI dataset can be reused in small ones; we showed the same trick works on ordinary structural brain scans with a 3D convolutional network, beating both the standard statistical approach and conventional finetuning by a wide margin."
+  },
+  {
+    key: "multilayer", year: "2024", first: false, fig: "",
+    title: "Multilayer meta-matching: translating phenotypic prediction models from multiple datasets to small data",
+    pre: "Chen, P., An, L., Wulan, N., ", post: ", Zhang, S., Ooi, L. Q. R., Kong, R., Chen, J., Wu, J., Chopra, S., Bzdok, D., Eickhoff, S. B., Holmes, A. J., & Yeo, B. T. T.",
+    venue: "Imaging Neuroscience, 2, 1–22",
+    url: "https://doi.org/10.1162/imag_a_00233",
+    summary: "Predicting traits like memory or attention from brain scans usually needs thousands of participants, which most studies will never have. Earlier work showed that a model trained on one very large dataset can be repurposed to make predictions in a small one; we extended this to several source datasets at once, arranged in layers by size, so that a study with only a few dozen participants inherits far more of that accumulated knowledge."
+  },
+  {
+    key: "goalspecific", year: "2022", first: false, fig: "",
+    title: "Goal-specific brain MRI harmonization",
+    pre: "An, L., Chen, J., Chen, P., ", post: ", He, T., Chen, C., Zhou, J. H., & Yeo, B. T. T.",
+    venue: "NeuroImage, 263, 119570",
+    url: "https://doi.org/10.1016/j.neuroimage.2022.119570",
+    summary: "Brain scans from different scanners differ in ways that have nothing to do with the patient, so they have to be harmonised before studies can be pooled. We found that existing methods strip out scanner effects but erase genuine clinical signal along with them, so we added a second network that checks whether the harmonised scans still predict cognition and diagnosis, and used it to steer the harmonisation."
+  },
+  {
+    key: "objectperm", year: "2021", first: false, fig: "",
+    title: "Improving object permanence using agent actions and reasoning",
+    pre: "Liang, Y. S., ", post: ", Choi, D., & Kwok, K.",
+    venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 8044–8051",
+    url: "https://arxiv.org/abs/2110.00238",
+    summary: "Robots lose track of objects that get hidden inside or behind other things, and models trained only on video do poorly in exactly these cases. We showed that a robot already knows something the video does not, which actions it just performed, and that feeding this in tells the tracker where a hidden object must have gone. It improved both a neural network and a rule-based reasoner, and we demonstrated it on two industrial robot arms doing gearbox assembly."
+  },
+  {
+    key: "privattnet", year: "2021", first: true, fig: "",
+    title: "PrivAttNet: predicting privacy risks in images using visual attention",
+    pre: "", post: ", Kandappu, T., & Subbaraju, V.",
+    venue: "International Conference on Pattern Recognition (ICPR), 10327–10334",
+    url: "https://doi.org/10.1109/ICPR48806.2021.9412925",
+    summary: "Sharing photos online can unintentionally expose sensitive information. We explored whether visual attention could help identify privacy-sensitive regions without explicitly detecting specific objects. The resulting model estimates an image’s privacy risk while highlighting the regions that contribute to it, offering a potential tool for safer image sharing."
+  }
+];
+
+var SELECTED_KEYS = ["profuse", "crossdataset", "privattnet"];
+
+var NEWS = [
+  { date: "Jul 2026", text: "Preprint on medRxiv: robust longitudinal dementia prediction under systemic missingness. Under review at Human Brain Mapping." },
+  { date: "Feb 2026", text: "Started as Postdoctoral Research Fellow at the Computational Brain Imaging Group, NUS." },
+  { date: "Dec 2025", text: "Completed my PhD in Electrical and Computer Engineering at NUS, advised by B.T. Thomas Yeo." },
+  { date: "Jul 2025", text: "Oral presentation at AI4X 2025, Singapore, on cross-dataset evaluation of dementia progression models." },
+  { date: "Jun 2025", text: "Cross-dataset evaluation of dementia longitudinal progression prediction models published in Human Brain Mapping." },
+  { date: "Mar 2025", text: "Invited talk at Amsterdam UMC on dementia progression prediction with deep neural networks." }
+];
+
+var TALKS = [
+  { when: "Jul 2025", venue: "AI4X 2025 · oral presentation, Singapore", title: "Cross-dataset Evaluation of Dementia Longitudinal Progression Prediction Models" },
+  { when: "Mar 2025", venue: "Amsterdam UMC · invited talk, virtual", title: "Dementia Progression Prediction with Deep Neural Networks — Amsterdam–Singapore MRI collaboration" },
+  { when: "Jan 2025", venue: "NUS Scientific Advisory Board Meeting · student presenter", title: "Dementia Progression Prediction with Deep Neural Networks" },
+  { when: "Jun 2024", venue: "OHBM 2024 · poster, Seoul", title: "L2C-FNN: Longitudinal to Cross-sectional Feedforward Neural Network for generalizable AD-dementia progression prediction" },
+  { when: "May 2024", venue: "ISMRM 2024 · oral pitch and poster, Singapore", title: "L2C-FNN: Longitudinal to Cross-sectional Feedforward Neural Network for generalizable AD-dementia progression prediction" },
+  { when: "Jul 2023", venue: "National University of Singapore · CSC Seminar", title: "Generalizable Disease Progression Modelling with Deep Neural Networks" }
+];
+
+var MUSIC = [
+  { title: "Moonlight Sonata", who: "Beethoven" },
+  { title: "Op. 9 No. 2 in E major", who: "Chopin" },
+  { title: "Toccata in D minor", who: "Bach" },
+  { title: "Symphony No. 40 in G minor", who: "Mozart" }
+];
+
+var BOOKS = [
+  { title: "Recursion", author: "Blake Crouch" },
+  { title: "Roadside Picnic", author: "Arkady Strugatsky" },
+  { title: "Blindsight", author: "Peter Watts" },
+  { title: "11/22/63", author: "Stephen King" },
+  { title: "The Kosuke Kindaichi series", author: "Seishi Yokomizo" },
+  { title: "Byākuyakō", author: "Keigo Higashino" }
+];
+
+/* Every photo exists at two sizes under the same filename:
+     assets/thumb/x.jpg   ~1000px, what the page shows
+     assets/full/x.jpg    ~1800px, loaded only when a visitor clicks to enlarge
+   Arrays below hold the bare filename; the two helpers build the paths.
+   Run optimise-images.py after adding an image and both sizes appear. */
+var IMG_THUMB = "assets/thumb/";
+var IMG_FULL  = "assets/full/";
+function thumbSrc(f){ return IMG_THUMB + f; }
+function fullSrc(f){ return IMG_FULL + f; }
+
+var RAIL_H = 250;
+var PHOTOS = [
+  { file: "p1.jpg", ar: 4 / 3, caption: "Bare branches over the path, 太子湾, Hangzhou" },
+  { file: "p6.jpg", ar: 3 / 4, caption: "Winter lawn by West Lake, Hangzhou" },
+  { file: "p2.jpg", ar: 3 / 4, caption: "Canal at noon, Shaoxing" },
+  { file: "p3.jpg", ar: 4 / 3, caption: "Rooftops and lanterns, Shaoxing" },
+  { file: "p5.jpg", ar: 3 / 4, caption: "Ginkgo after rain" },
+  { file: "p4.jpg", ar: 4 / 3, caption: "Three regulars in the winter sun" }
+];
+
+/* Life page images. `h` is the display height in the stacked side column. */
+var LIFE_SIDE = [
+  { file: "concert.jpg", h: 230, caption: "Piano concerto in a concert hall" },
+  { file: "p2.jpg",      h: 340, caption: "Canal at noon, Shaoxing" },
+  { file: "p5.jpg",      h: 200, caption: "Ginkgo after rain" }
+];
+var LIFE_GRID = [
+  { file: "p4.jpg", caption: "Three regulars in the winter sun" },
+  { file: "p1.jpg", caption: "Bare branches over the path, 太子湾, Hangzhou" }
+];
+
+var TABS = [
+  { id: "home",         label: "Home" },
+  { id: "publications", label: "Publications" },
+  { id: "cv",           label: "CV" },
+  { id: "life",         label: "Life" }
+];
+
+/* ============================================================================
+   RENDER
+   ============================================================================ */
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function el(id){ return document.getElementById(id); }
+function tagHTML(p){ return p.first ? '<span class="first-tag">First author</span>' : ""; }
+
+/* ---- header nav ---- */
+function renderNav(){
+  el("nav").innerHTML = TABS.map(function(t){
+    return '<a class="navlink" href="#/' + t.id + '" data-tab="' + t.id + '" style="border:0">' +
+           esc(t.label) + '<div class="navbar-underline"></div></a>';
+  }).join("");
+}
+
+/* ---- contact links, reused in the About block and the footer ---- */
+function renderLinks(){
+  var full = [
+    '<a href="mailto:' + esc(PROFILE.email) + '">' + esc(PROFILE.email) + '</a>',
+    '<a href="' + esc(PROFILE.scholar) + '" target="_blank" rel="noopener">Google Scholar</a>',
+    '<a href="' + esc(PROFILE.github) + '" target="_blank" rel="noopener">GitHub</a>',
+    '<a href="' + esc(PROFILE.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>'
+  ];
+  if (SHOW_SEEK) full.push('<a href="' + esc(PROFILE.seek) + '" target="_blank" rel="noopener">Seek</a>');
+  el("home-links").innerHTML = full.join("");
+
+  el("foot-links").innerHTML = [
+    '<a href="mailto:' + esc(PROFILE.email) + '">Email</a>',
+    '<a href="' + esc(PROFILE.scholar) + '" target="_blank" rel="noopener">Scholar</a>',
+    '<a href="' + esc(PROFILE.github) + '" target="_blank" rel="noopener">GitHub</a>',
+    '<a href="' + esc(PROFILE.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>'
+  ].join("");
+
+  el("scholar-link").href = PROFILE.scholar;
+  if (!SHOW_OPEN_TO_ROLES) el("open-badge").hidden = true;
+}
+
+/* ---- news ---- */
+function renderNews(){
+  el("news").innerHTML = NEWS.slice(0, NEWS_COUNT).map(function(n){
+    return '<div class="news-item">' +
+             '<div class="news-date">' + esc(n.date) + '</div>' +
+             '<div class="news-text">' + esc(n.text) + '</div>' +
+           '</div>';
+  }).join("");
+}
+
+/* ---- publications ----
+   Every enlargeable image belongs to a named lightbox group, so the arrows
+   step through its siblings: all the travel photos, or all the figures on
+   the page you clicked from. */
+var LB = { photos: [], life: [], sel: [], all: [] };
+
+function figButton(pub, group, i){
+  return '<button class="fig" type="button" data-lb="' + group + '" data-i="' + i + '" ' +
+           'aria-label="Enlarge graphical abstract: ' + esc(pub.title) + '">' +
+           '<img src="' + esc(thumbSrc(pub.fig)) + '" loading="lazy" ' +
+             'alt="Graphical abstract: ' + esc(pub.title) + '" ' +
+             'onerror="this.parentNode.parentNode.remove()">' +
+         '</button>';
+}
+
+function figGroup(list){
+  return list.filter(function(p){ return p.fig; })
+             .map(function(p){ return { src: fullSrc(p.fig), caption: p.title }; });
+}
+function figIndex(group, pub){
+  for (var i = 0; i < group.length; i++) if (group[i].src === fullSrc(pub.fig)) return i;
+  return 0;
+}
+
+function renderSelected(){
+  var list = SELECTED_KEYS.map(function(k){
+    return PUBS.filter(function(x){ return x.key === k; })[0];
+  }).filter(Boolean);
+  LB.sel = figGroup(list);
+
+  el("selected-pubs").innerHTML = list.map(function(p){
+    var fig = p.fig
+      ? '<div class="pub-fig-sel">' + figButton(p, "sel", figIndex(LB.sel, p)) + '</div>'
+      : "";
+    return '<div class="pub-sel">' + fig +
+             '<div class="pub-body-sel">' +
+               '<div class="pub-year">' + esc(p.year) + tagHTML(p) + '</div>' +
+               '<a class="pub-title" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
+               '<div class="pub-venue">' + esc(p.venue) + '</div>' +
+               '<div class="pub-sum">' + esc(p.summary) + '</div>' +
+             '</div>' +
+           '</div>';
+  }).join("");
+}
+
+function renderAllPubs(){
+  LB.all = figGroup(PUBS);
+
+  el("all-pubs").innerHTML = PUBS.map(function(p){
+    var fig = p.fig
+      ? '<div class="pub-fig-full">' + figButton(p, "all", figIndex(LB.all, p)) + '</div>'
+      : "";
+    return '<div class="pub-full">' +
+             '<div class="pub-meta">' + esc(p.year) + tagHTML(p) + '</div>' + fig +
+             '<div class="pub-body-full">' +
+               '<a class="pub-title pub-title-lg" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
+               '<div class="pub-authors">' + esc(p.pre) + '<strong>Zhang, C.</strong>' + esc(p.post) + '</div>' +
+               '<div class="pub-venue pub-venue-lg">' + esc(p.venue) + '</div>' +
+               '<div class="pub-sum pub-sum-lg">' + esc(p.summary) + '</div>' +
+             '</div>' +
+           '</div>';
+  }).join("");
+}
+
+/* ---- CV lists ---- */
+function renderTalks(){
+  el("talks").innerHTML = TALKS.map(function(t){
+    return '<div class="talk">' +
+             '<div class="talk-when">' + esc(t.when) + '</div>' +
+             '<div><div class="talk-venue">' + esc(t.venue) + '</div>' +
+             '<div class="talk-title">' + esc(t.title) + '</div></div>' +
+           '</div>';
+  }).join("");
+}
+
+function renderLife(){
+  el("music").innerHTML = MUSIC.map(function(m){
+    return '<div class="listing"><div class="listing-t">' + esc(m.title) + '</div>' +
+           '<div class="listing-w">' + esc(m.who) + '</div></div>';
+  }).join("");
+  el("books").innerHTML = BOOKS.map(function(b){
+    return '<div class="listing"><div class="listing-t">' + esc(b.title) + '</div>' +
+           '<div class="listing-w">' + esc(b.author) + '</div></div>';
+  }).join("");
+}
+
+/* ---- photo rail + Life page images ---- */
+function renderRail(){
+  LB.photos = PHOTOS.map(function(p){ return { src: fullSrc(p.file), caption: p.caption }; });
+  el("rail").innerHTML = PHOTOS.map(function(p, i){
+    var w = Math.round(RAIL_H * p.ar);
+    return '<button class="rail-cell" type="button" data-lb="photos" data-i="' + i + '" ' +
+             'style="width:' + w + 'px" aria-label="Enlarge photo: ' + esc(p.caption) + '">' +
+             '<div class="rail-img" style="background-image:url(&quot;' + esc(thumbSrc(p.file)) + '&quot;)"></div>' +
+           '</button>';
+  }).join("");
+}
+
+function renderLifePhotos(){
+  var all = LIFE_SIDE.concat(LIFE_GRID);
+  LB.life = all.map(function(p){ return { src: fullSrc(p.file), caption: p.caption }; });
+
+  function cell(p, i, style){
+    return '<button class="ph" type="button" data-lb="life" data-i="' + i + '"' +
+             (style ? ' style="' + style + '"' : '') +
+             ' aria-label="Enlarge photo: ' + esc(p.caption) + '">' +
+             '<img src="' + esc(thumbSrc(p.file)) + '" alt="' + esc(p.caption) + '" loading="lazy">' +
+           '</button>';
+  }
+  el("life-side").innerHTML = LIFE_SIDE.map(function(p, i){
+    return cell(p, i, "height:" + p.h + "px");
+  }).join("");
+  el("life-grid").innerHTML = LIFE_GRID.map(function(p, i){
+    return cell(p, LIFE_SIDE.length + i, "");
+  }).join("");
+}
+
+/* ============================================================================
+   BEHAVIOUR
+   ============================================================================ */
+
+/* ---- routing: #/home, #/publications, #/cv, #/life ---- */
+var VALID = TABS.map(function(t){ return t.id; });
+
+function currentPage(){
+  var h = (location.hash || "").replace(/^#\/?/, "");
+  return VALID.indexOf(h) >= 0 ? h : "home";
+}
+
+function showPage(id, scroll){
+  VALID.forEach(function(p){ el("page-" + p).hidden = (p !== id); });
+  Array.prototype.forEach.call(document.querySelectorAll(".navlink"), function(a){
+    if (a.getAttribute("data-tab") === id) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  document.title = id === "home" ? "Chen Zhang"
+    : "Chen Zhang · " + TABS.filter(function(t){ return t.id === id; })[0].label;
+  if (scroll) window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", function(){ showPage(currentPage(), true); });
+
+/* ---- rail scroll buttons ---- */
+function wireRail(){
+  var rail = el("rail");
+  function by(d){ rail.scrollBy({ left: d * Math.min(rail.clientWidth * 0.8, 600), behavior: "smooth" }); }
+  el("rail-prev").addEventListener("click", function(){ by(-1); });
+  el("rail-next").addEventListener("click", function(){ by(1); });
+}
+
+/* ---- lightbox ---- */
+var lbList = [];
+var lbIndex = -1;
+var lbReturnFocus = null;
+
+/* One delegated handler covers the rail, the Life page and every figure. */
+function wireEnlarge(){
+  document.addEventListener("click", function(e){
+    var t = e.target.closest("[data-lb]");
+    if (!t) return;
+    e.preventDefault();
+    openLightbox(t.getAttribute("data-lb"), parseInt(t.getAttribute("data-i"), 10));
+  });
+}
+
+function openLightbox(group, i){
+  var list = LB[group];
+  if (!list || !list.length) return;
+  lbList = list;
+  lbIndex = (i >= 0 && i < list.length) ? i : 0;
+  lbReturnFocus = document.activeElement;
+  paintLightbox();
+  el("lb-prev").hidden = lbList.length < 2;
+  el("lb-next").hidden = lbList.length < 2;
+  el("lightbox").hidden = false;
+  document.body.style.overflow = "hidden";
+  (lbList.length < 2 ? el("lightbox") : el("lb-next")).focus();
+}
+function closeLightbox(){
+  lbIndex = -1;
+  lbList = [];
+  el("lightbox").hidden = true;
+  el("lb-img").src = "";
+  document.body.style.overflow = "";
+  if (lbReturnFocus && lbReturnFocus.focus) lbReturnFocus.focus();
+}
+function stepLightbox(d){
+  if (lbIndex < 0 || lbList.length < 2) return;
+  lbIndex = (lbIndex + d + lbList.length) % lbList.length;
+  paintLightbox();
+}
+function paintLightbox(){
+  var p = lbList[lbIndex];
+  el("lb-img").src = p.src;
+  el("lb-img").alt = p.caption;
+  el("lb-cap").textContent = p.caption;
+}
+
+function wireLightbox(){
+  el("lightbox").addEventListener("click", closeLightbox);
+  /* The backdrop AND the photo close it; only the caption bar is inert, so
+     the arrows stay clickable. */
+  el("lb-bar").addEventListener("click", function(e){ e.stopPropagation(); });
+  el("lb-close").addEventListener("click", closeLightbox);
+  el("lb-prev").addEventListener("click", function(e){ e.stopPropagation(); stepLightbox(-1); });
+  el("lb-next").addEventListener("click", function(e){ e.stopPropagation(); stepLightbox(1); });
+  window.addEventListener("keydown", function(e){
+    if (lbIndex < 0) return;
+    if (e.key === "Escape")     closeLightbox();
+    if (e.key === "ArrowRight") stepLightbox(1);
+    if (e.key === "ArrowLeft")  stepLightbox(-1);
+  });
+}
+
+/* ---- portrait fallback: initials instead of a broken-image icon ---- */
+function wirePortrait(){
+  var img = el("portrait");
+  img.addEventListener("error", function(){
+    var d = document.createElement("div");
+    d.className = "portrait";
+    d.setAttribute("role", "img");
+    d.setAttribute("aria-label", "Chen Zhang");
+    d.style.cssText += ";display:flex;align-items:center;justify-content:center;" +
+      "font:400 56px/1 var(--serif);color:var(--accent);background:var(--card)";
+    d.textContent = "CZ";
+    img.replaceWith(d);
+  });
+}
+
+/* ---- boot ---- */
+renderNav();
+renderLinks();
+renderNews();
+renderSelected();
+renderAllPubs();
+renderTalks();
+renderLife();
+renderRail();
+renderLifePhotos();
+wireRail();
+wireEnlarge();
+wireLightbox();
+wirePortrait();
+showPage(currentPage(), false);
+</script>
+</body>
+</html>
