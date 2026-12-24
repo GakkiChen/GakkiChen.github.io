@@ -3,3 +3,10 @@ assets/_originals/
 
 # Personal maintenance notes: kept locally, never published.
 MAINTENANCE.md
+
+# Paper notes that are not published yet, one line per post, such as notes/<paper>/.
+# Delete a post's line to publish it. None at the moment.
+
+# Tools installed while building the paper notes, and Python's cache.
+node_modules/
+__pycache__/

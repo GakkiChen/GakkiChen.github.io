@@ -1,0 +1,2 @@
+# Same line endings on every computer, so that Windows and Mac don't rewrite each other's files.
+* text=auto eol=lf

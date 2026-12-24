@@ -258,6 +258,7 @@ h1{margin:0;letter-spacing:-.022em}
   max-width:var(--measure);
 }
 .pub-full{
+  scroll-margin-top:90px;
   display:flex;flex-wrap:wrap;gap:22px var(--pub-gap);padding:26px 0;
   border-top:1px solid var(--rule);align-items:start;
   max-width:calc(var(--gutter) + var(--pub-gap) + var(--measure));
@@ -501,7 +502,11 @@ h1{margin:0;letter-spacing:-.022em}
 }
 @media (max-width:560px){
   .wrap{padding:0 20px}
-  .topbar-in{padding:0 20px}
+  .topbar-in{padding:0 20px;gap:0 18px}
+  .navset{gap:0}
+  .navlink{font-size:12.5px;padding:10px 11px 10px 0;letter-spacing:.03em}
+  .navbar-underline{margin:8px 0 -10px}
+  .pub-full{scroll-margin-top:86px}
   .rail-cap{padding:12px 20px 0}
   .foot{padding:26px 20px 44px}
   .news-item,.talk{grid-template-columns:1fr;gap:5px;padding:14px 0}
@@ -909,7 +914,7 @@ var PUBS = [
 var SELECTED_KEYS = ["profuse", "crossdataset", "privattnet"];
 
 var NEWS = [
-  { date: "Jul 2026", text: "Preprint on medRxiv: robust longitudinal dementia prediction under systemic missingness. Under review at Human Brain Mapping." },
+  { date: "Jul 2026", text: "Preprint on medRxiv: robust longitudinal dementia prediction under systemic missingness. Under review." },
   { date: "Feb 2026", text: "Started as Postdoctoral Research Fellow at the Computational Brain Imaging Group, NUS." },
   { date: "Dec 2025", text: "Completed my PhD in Electrical and Computer Engineering at NUS, advised by B.T. Thomas Yeo." },
   { date: "Jul 2025", text: "Oral presentation at AI4X 2025, Singapore, on cross-dataset evaluation of dementia progression models." },
@@ -987,6 +992,14 @@ var TABS = [
   { id: "life",         label: "Life" }
 ];
 
+/* Paper notes is its own folder, notes/, not a section of this page. It is only linked from the
+   header. Opened from disk, a browser needs the file name; on GitHub Pages it does not. */
+var NOTES = {
+  after: "publications",
+  label: "Paper notes",
+  href:  location.protocol === "file:" ? "notes/index.html" : "notes/"
+};
+
 /* ============================================================================
    RENDER
    ============================================================================ */
@@ -1001,9 +1014,13 @@ function tagHTML(p){ return p.first ? '<span class="first-tag">First author</spa
 
 /* ---- header nav ---- */
 function renderNav(){
+  function link(href, tab, label){
+    return '<a class="navlink" href="' + href + '" data-tab="' + tab + '" style="border:0">' +
+           esc(label) + '<div class="navbar-underline"></div></a>';
+  }
   el("nav").innerHTML = TABS.map(function(t){
-    return '<a class="navlink" href="#/' + t.id + '" data-tab="' + t.id + '" style="border:0">' +
-           esc(t.label) + '<div class="navbar-underline"></div></a>';
+    return link("#/" + t.id, t.id, t.label) +
+           (t.id === NOTES.after ? link(NOTES.href, "notes", NOTES.label) : "");
   }).join("");
 }
 
@@ -1091,7 +1108,7 @@ function renderAllPubs(){
     var fig = p.fig
       ? '<div class="pub-fig-full">' + figButton(p, "all", figIndex(LB.all, p)) + '</div>'
       : "";
-    return '<div class="pub-full">' +
+    return '<div class="pub-full" id="pub-' + esc(p.key) + '">' +
              '<div class="pub-meta">' + esc(p.year) + tagHTML(p) + '</div>' + fig +
              '<div class="pub-body-full">' +
                '<a class="pub-title pub-title-lg" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' +
@@ -1164,12 +1181,19 @@ function renderLifePhotos(){
    BEHAVIOUR
    ============================================================================ */
 
-/* ---- routing: #/home, #/publications, #/cv, #/life ---- */
+/* ---- routing: #/home, #/publications, #/cv, #/life ----
+   #/publications/profuse opens the tab at one paper. The last part is the
+   paper's key in PUBS. */
 var VALID = TABS.map(function(t){ return t.id; });
 
 function currentPage(){
-  var h = (location.hash || "").replace(/^#\/?/, "");
+  var h = (location.hash || "").replace(/^#\/?/, "").split("/")[0];
   return VALID.indexOf(h) >= 0 ? h : "home";
+}
+
+function currentPaper(){
+  var key = (location.hash || "").split("/")[2];
+  return key && currentPage() === "publications" ? el("pub-" + key) : null;
 }
 
 function showPage(id, scroll){
@@ -1180,7 +1204,9 @@ function showPage(id, scroll){
   });
   document.title = id === "home" ? "Chen Zhang"
     : "Chen Zhang · " + TABS.filter(function(t){ return t.id === id; })[0].label;
-  if (scroll) window.scrollTo(0, 0);
+  var paper = currentPaper();
+  if (paper) paper.scrollIntoView();
+  else if (scroll) window.scrollTo(0, 0);
 }
 
 window.addEventListener("hashchange", function(){ showPage(currentPage(), true); });
@@ -1288,5 +1314,8 @@ wireLightbox();
 wirePortrait();
 showPage(currentPage(), false);
 </script>
+
+<!-- Visitor counts. Settings and rules are at the top of stats.js. -->
+<script src="stats.js" defer></script>
 </body>
 </html>
